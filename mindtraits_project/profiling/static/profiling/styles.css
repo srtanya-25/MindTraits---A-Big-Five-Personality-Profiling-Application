@@ -1,0 +1,72 @@
+/* GENERAL PAGE STYLING */
+
+body {
+    background: linear-gradient(to right, #eef2f3, #dfe9f3);
+    min-height: 100vh;
+}
+
+h2 {
+    color: #1e3c72;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+form {
+    max-width: 520px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(8px);
+    margin-top: 20px;
+    transition: 0.3s ease;
+    width: 100%;
+    margin: auto;
+}
+
+form:hover {
+    transform: translateY(-3px);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #2a5298;
+    box-shadow: 0 0 8px rgba(42, 82, 152, 0.3);
+    outline: none;
+}
+
+button, .btn {
+    background: linear-gradient(120deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s ease;
+    font-size: 15px;
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(30, 60, 114, 0.4);
+}
+
+hr {
+    margin: 25px 0;
+    border: none;
+    height: 1px;
+    background: #ccc;
+}

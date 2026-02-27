@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Create Your MindTraits Account</h2>
+
+<p>
+Join MindTraits to begin your journey of self-discovery. 
+Create an account to take the scientifically designed Big Five personality assessment and receive personalized insights about your behavior, emotions, and thinking patterns.
+</p>
+
+<hr>
+
+<h3>Why Sign Up?</h3>
+
+<ul>
+    <li>Take a complete Big Five personality assessment</li>
+    <li>View your personalized personality profile</li>
+    <li>Track your results securely</li>
+    <li>Understand your strengths and growth areas</li>
+</ul>
+
+<hr>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create Account</button>
+</form>
+
+<hr>
+
+<p>
+Already have an account?
+<a href="{% url 'login' %}">Login here</a>
+</p>
+
+<p>
+By signing up, you take the first step toward better self-awareness and personal growth.
+</p>
+
+{% endblock %}

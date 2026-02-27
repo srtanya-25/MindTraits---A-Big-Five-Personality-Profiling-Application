@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Your Personality Results</h2>
+
+<p>
+Based on your responses, here is your personality profile according to the Big Five (OCEAN) model.
+These scores reflect your natural tendencies, behavioral patterns, and emotional responses.
+</p>
+
+<hr>
+
+<h3>Your Trait Scores</h3>
+
+<p><b>Openness:</b> {{ scores.O }}</p>
+<p><b>Conscientiousness:</b> {{ scores.C }}</p>
+<p><b>Extraversion:</b> {{ scores.E }}</p>
+<p><b>Agreeableness:</b> {{ scores.A }}</p>
+<p><b>Neuroticism:</b> {{ scores.N }}</p>
+
+<hr>
+
+<h3>What These Traits Mean</h3>
+
+<ul>
+    <li><b>Openness:</b> Reflects creativity, curiosity, and willingness to try new experiences.</li>
+    <li><b>Conscientiousness:</b> Indicates organization, responsibility, and goal-oriented behavior.</li>
+    <li><b>Extraversion:</b> Shows how socially energetic and outgoing you are.</li>
+    <li><b>Agreeableness:</b> Represents empathy, kindness, and cooperation.</li>
+    <li><b>Neuroticism:</b> Measures emotional sensitivity and response to stress.</li>
+</ul>
+
+<hr>
+
+<p>
+These results can help you better understand your personality, improve decision-making, strengthen relationships, and guide personal development.
+</p>
+
+<p>
+You can retake the test anytime to observe changes in your personality traits over time.
+</p>
+
+{% endblock %}

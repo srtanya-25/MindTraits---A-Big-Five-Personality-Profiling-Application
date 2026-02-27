@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<h1>Welcome to MindTraits</h1>
+
+<img src="{% static 'profiling/images/personality.png' %}" alt="Personality" width="1264.4" height=350px>
+
+<p>
+MindTraits is a personality assessment platform based on the Big Five model.
+Discover your personality traits through scientifically designed questions.
+</p>
+
+<hr>
+
+<h2>Understand Yourself Better</h2>
+
+<p>
+Our personality shapes how we think, feel, and interact with the world. MindTraits helps you gain deeper self-awareness by analyzing your responses using the scientifically validated OCEAN personality framework.
+</p>
+
+<p>
+By taking this assessment, you will receive insights into your behavior patterns, emotional tendencies, strengths, and areas for personal growth. The results can help you in career planning, improving relationships, and making better life decisions.
+</p>
+
+<h3>What You Will Learn</h3>
+
+<ul>
+    <li>Your level of openness to new experiences</li>
+    <li>Your ability to stay organized and disciplined</li>
+    <li>Your social energy and interaction style</li>
+    <li>Your empathy and cooperation levels</li>
+    <li>Your emotional stability and stress response</li>
+</ul>
+
+<hr>
+
+{% if user.is_authenticated %}
+    <a class="btn" href="{% url 'questionnaire' 1 %}">Start Personality Test</a>
+{% else %}
+    <a class="btn" href="{% url 'login' %}">Login to Start Test</a>
+{% endif %}
+
+{% endblock %}

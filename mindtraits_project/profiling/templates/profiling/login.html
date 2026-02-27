@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Login to MindTraits</h2>
+
+<p>
+Welcome back! Log in to continue your personality journey and access your Big Five assessment results.
+</p>
+
+<hr>
+
+<h3>Why Login?</h3>
+<ul>
+    <li>Take the full Big Five personality assessment</li>
+    <li>View your personalized personality scores</li>
+    <li>Track your results securely</li>
+    <li>Access insights anytime</li>
+</ul>
+
+<hr>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Username:</label><br>
+    <input type="text" name="username" required><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password" required><br><br>
+
+    <button type="submit">Login</button>
+</form>
+
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+
+<hr>
+
+<p>
+Don't have an account?
+<a href="{% url 'signup' %}">Create a New Account</a>
+</p>
+
+<p>
+By logging in, you can securely explore your personality profile and gain meaningful psychological insights.
+</p>
+
+{% endblock %}

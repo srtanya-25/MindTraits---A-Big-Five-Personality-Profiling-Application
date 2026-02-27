@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Personality Questionnaire</h2>
+
+<p>
+Please answer each question honestly based on how you usually feel, think, or behave. 
+There are no right or wrong answers — this assessment is designed to understand your natural personality traits.
+</p>
+
+<p>
+Use the scale below to select your response:
+</p>
+
+<ul>
+    <li><b>1</b> — Strongly Disagree</li>
+    <li><b>2</b> — Disagree</li>
+    <li><b>3</b> — Neutral</li>
+    <li><b>4</b> — Agree</li>
+    <li><b>5</b> — Strongly Agree</li>
+</ul>
+
+<hr>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% for q in page_obj %}
+
+        <p><b>{{ q.text }}</b></p>
+
+        {% for i in "12345" %}
+            <label>
+                <input type="radio"
+                       name="q{{ q.id }}"
+                       value="{{ i }}"
+                       {% if q.saved_answer == i %}checked{% endif %}
+                       required>
+                {{ i }}
+            </label>
+        {% endfor %}
+
+        <hr>
+
+    {% endfor %}
+
+    <div style="margin-top:20px;">
+
+        {% if page_obj.has_previous %}
+            <button type="submit" name="next_page"
+                    value="{{ page_obj.previous_page_number }}">
+                Previous
+            </button>
+        {% endif %}
+
+        {% if page_obj.has_next %}
+            <button type="submit" name="next_page"
+                    value="{{ page_obj.next_page_number }}">
+                Next
+            </button>
+        {% else %}
+            <button type="submit" name="final_submit">
+                Submit All
+            </button>
+        {% endif %}
+
+    </div>
+
+</form>
+
+<p>
+Take your time while answering. Your responses will help generate accurate personality insights based on the Big Five model.
+</p>
+
+{% endblock %}
